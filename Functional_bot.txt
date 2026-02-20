@@ -1,0 +1,85 @@
+import telebot
+from telebot import types
+token="8413522177:AAEPqChPXHxDhyGGcoUUcff6nG7baFOfAiA"
+
+bot=telebot.TeleBot(token)
+
+def send_image(chat_id, image_path):
+    with open(image_path, "rb") as photo:
+        bot.send_photo(chat_id, photo)
+
+@bot.message_handler(commands=["start"])
+def start_message(message):
+    bot.send_message(message.chat.id, "HELLO USER")
+    markup=types.ReplyKeyboardMarkup(resize_keyboard=True)
+    item1=types.KeyboardButton("/pictures")
+    item2=types.KeyboardButton("/settings")
+    markup.add(item1)
+    markup.add(item2)
+    bot.send_message(message.chat.id, "Choose anything", reply_markup=markup)
+
+@bot.message_handler(commands=["Back"])
+def start_message(message):
+    markup=types.ReplyKeyboardMarkup(resize_keyboard=True)
+    item1=types.KeyboardButton("/pictures")
+    item2=types.KeyboardButton("/settings")
+    markup.add(item1)
+    markup.add(item2)
+    bot.send_message(message.chat.id, "Choose anything", reply_markup=markup)
+
+@bot.message_handler(commands=["settings"])
+def button_message(message):
+    markup=types.ReplyKeyboardMarkup(resize_keyboard=True)
+    item1=types.KeyboardButton("Fun")
+    item2=types.KeyboardButton("Help")
+    item3=types.KeyboardButton("/Back")
+    markup.add(item1)
+    markup.add(item2)
+    markup.add(item3)
+    bot.send_message(message.chat.id, "What do you want?", reply_markup=markup)
+
+@bot.message_handler(commands=["pictures"])
+def button2_message(message):
+    markup=types.ReplyKeyboardMarkup(resize_keyboard=True)
+    item1=types.KeyboardButton("Space")
+    item2=types.KeyboardButton("Nature")
+    item3=types.KeyboardButton("Ocean")
+    item4=types.KeyboardButton("Futuristic")
+    item5=types.KeyboardButton("/Back")
+    markup.add(item1)
+    markup.add(item2)
+    markup.add(item3)
+    markup.add(item4)
+    markup.add(item5)
+    bot.send_message(message.chat.id, "What kind of picture do you want?", reply_markup=markup)
+
+@bot.message_handler(content_types=["text"])
+def message_reply(message):
+    if message.text=="Fun":
+        bot.send_message(message.chat.id, "https://youtu.be/dQw4w9WgXcQ")
+    if message.text=="Your name":
+        bot.send_message(message.chat.id, "My name is Testing bot")
+    if message.text=="Help":
+        bot.send_message(message.chat.id, "Here is the list of commands that you can use: \n /pictures \n /settings \n You can also enter messages in chat to receive bot reaction. \n Here are the examples: \n Your name \n Haha \n Bye")
+    if message.text=="Haha":
+        bot.send_message(message.chat.id, "Haha its funny")
+    if message.text=="Bye":
+        bot.send_message(message.chat.id, "Good bye")
+    if message.text=="Space":
+        send_image(message.chat.id, "space1.jpg")
+        send_image(message.chat.id, "space2.jpg")
+        send_image(message.chat.id, "space3.jpg")
+    if message.text=="Nature":
+        send_image(message.chat.id, "nature1.jpg")
+        send_image(message.chat.id, "nature2.jpg")
+        send_image(message.chat.id, "nature3.jpg")
+    if message.text=="Ocean":
+        send_image(message.chat.id, "ocean1.jpg")
+        send_image(message.chat.id, "ocean2.jpg")
+        send_image(message.chat.id, "ocean3.jpg")
+    if message.text=="Futuristic":
+        send_image(message.chat.id, "future1.jpg")
+        send_image(message.chat.id, "future2.jpg")
+        send_image(message.chat.id, "future3.jpg")
+
+bot.infinity_polling()
